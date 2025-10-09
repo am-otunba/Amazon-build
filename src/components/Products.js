@@ -3,13 +3,30 @@ import {StarIcon} from '@heroicons/react/solid'
 import Image from 'next/image'
 import Currency from 'react-currency-formatter'
 import React, { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { addToBasket } from '../slices/basketSlice'
 
 
 const MAX_RATING = 5
 const MIN_RATING = 1
 function Products({id, title, price, description, category, image}) {
+  const dispatch = useDispatch()
   const [rating, setRating] = useState(0)
   const [hasPrime, setHasPrime] = useState(false)
+
+  const addItemToBasket = () => {
+    const products = {
+      id, 
+      title, 
+      price, 
+      rating,
+      description, 
+      category, 
+      image,
+      hasPrime,
+    }
+    dispatch(addToBasket(products))
+  }
 
   useEffect(() => {
     setRating(
@@ -46,7 +63,7 @@ function Products({id, title, price, description, category, image}) {
         </div>
       )}
 
-      <button className='mt-auto button'>Add to Cart</button>
+      <button onClick={addItemToBasket} className='mt-auto button'>Add to Cart</button>
     </div>
   )
 }
